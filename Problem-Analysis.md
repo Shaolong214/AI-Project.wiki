@@ -24,15 +24,15 @@ Players' action contains three components 1) action_type 2) factory_id 3) tile_g
 
 | Player action' s components| Explanation |
 |-----------------|:-------------|
-| action[0] | Action Type (take tiles from a factory or the centre area)|
-| action[1]  | Factory ID number |
-| action[2]  | Tiles information |
+| ```action[0]``` | Action Type (take tiles from a factory or the centre area)|
+| ```action[1]```  | Factory ID number |
+| ```action[2]```  | Tiles information |
 
 For the 1st component of the action, players can take tiles from either a factory or the centre area
 | Action Type | Explanation |
 |-----------------|:-------------|
-| utils.Action.TAKE_FROM_FACTORY | Take tiles from a factory  |
-| utils.Action.TAKE_FROM_CENTRE  | Take tiles from the centre area |
+| ```utils.Action.TAKE_FROM_FACTORY``` | Take tiles from a factory  |
+| ```utils.Action.TAKE_FROM_CENTRE```  | Take tiles from the centre area |
 
 Players can take tiles from factory number 1 to 5. Or the centre area numbered -1.
 | ID number | Explanation |
@@ -43,30 +43,30 @@ Players can take tiles from factory number 1 to 5. Or the centre area numbered -
 Tile Grab includes the details about the tiles.
 | Tile Grab | Explanation |
 |-----------------|:-------------|
-| tg.number | How many tiles is taken from a factory or the centre area |
-| tg.tile_type | The colour of the tiles ( BLUE = 0, YELLOW = 1, RED = 2, BLACK = 3, WHITE = 4) |
-| tg.num_to_floor_line |How many picked up tiles put on the pattern line |
-| tile_grab.pattern_line_dest| On which pattern line does those tiles putted on |
-| tile_grab.num_to_floor_line| How many left over tiles put on the floor if pattern line does not have enough spaces|
+| ```tg.number``` | How many tiles is taken from a factory or the centre area |
+| ```tg.tile_type``` | The colour of the tiles ( BLUE = 0, YELLOW = 1, RED = 2, BLACK = 3, WHITE = 4) |
+| ```tg.num_to_floor_line``` |How many picked up tiles put on the pattern line |
+| ```tile_grab.pattern_line_dest```| On which pattern line does those tiles putted on |
+| ```tile_grab.num_to_floor_line```| How many left over tiles put on the floor if pattern line does not have enough spaces|
 
 #### 1.2.2 Pattern Lines
 
 | Code | Explanation |
 |-----------------|:-------------|
-| agent_state.lines_tile[i] | The tiles' colour in the pattern line. ( Empty = -1, BLUE = 0, YELLOW = 1, RED = 2, BLACK = 3, WHITE = 4)|
-| agent_state.lines_number[i]  |How many tiles already exist in the ith pattern line (i = 0,1,2,3,4) |
+| ```agent_state.lines_tile[i]``` | The tiles' colour in the pattern line. ( Empty = -1, BLUE = 0, YELLOW = 1, RED = 2, BLACK = 3, WHITE = 4)|
+| ```agent_state.lines_number[i]```  |How many tiles already exist in the ith pattern line (i = 0,1,2,3,4) |
 
 #### 1.2.3 Floor
 | Code | Explanation |
 |-----------------|:-------------|
-| agent_state.floor| 1 = tile exist; 0 = empty |
-| agent_state.floor_tiles | The tiles' colour on the floor. ( BLUE = 0, YELLOW = 1, RED = 2, BLACK = 3, WHITE = 4) |
+| ```agent_state.floor```| 1 = tile exist; 0 = empty |
+| ```agent_state.floor_tiles``` | The tiles' colour on the floor. ( BLUE = 0, YELLOW = 1, RED = 2, BLACK = 3, WHITE = 4) |
 
 #### 1.2.4 Grids
 | Code | Explanation |
 |-----------------|:-------------|
-| grid.scheme| The tile's colour required at each position on the wall |
-| grid.state | If a tile exist at this position on the wall|
+| ```grid.scheme```| The tile's colour required at each position on the wall |
+| ```grid.state``` | If a tile exist at this position on the wall|
 
 ## 2. Techniques trade-off
 
