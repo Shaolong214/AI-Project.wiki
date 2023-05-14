@@ -74,9 +74,13 @@ The techniques utilized are:
 
 ### 2.1 Enforced Hill Climbing
 
+This approach is straightforward and easy to implement. It could be a good starting point to be familiar with the game rules and code structures when facing the specific situation of Azul game. However, as the payoff of simplicity, this approach is far not good enough to participate class competition.
+
 ### 2.2 A*
+A* is an relative advanced approach. It contains reasonable heuristic and cost functions. Comparing with Enforced Hill Climbing, A* will force agent to make more reasonable decisions. And therefore earn more points.
 
 ### 2.3 Q learning
+Q learning training different weights to different goals (features). 
 
 ## 3. General Comments
 
