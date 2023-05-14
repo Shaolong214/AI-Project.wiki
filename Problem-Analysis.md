@@ -1,15 +1,89 @@
 # Analysis of the problem
 
-Analysis the problem
+## 1. Problem Analysis
 
-explain which are the techniques that you choose and why
+To solve the problem, a clear understanding about the coding structures and game rules for the game is essential. 
 
-## General Comments
+### 1.1 Goals 
+To win the game, a player need to get a higher score when the game is over. Game over indicates that the players run out of the tiles or one player full filled one row on the wall. To realise that, the following goals are worth considering during each round.   
+
+| Game Goals| Explanation |
+|-----------------|:-------------|
+| No tile(s) put on the floor | Because tiles on the floor will delete mark(s)|
+| The number of picked up tiles = the number of pattern line space in a row  | Because tiles can move to the wall directly when a pattern line is full filled |
+| The new picked up tiles = the left over spaces in a pattern line | Because tiles can move to the wall when a pattern line is full filled |
+| Not the 1st person pick up tils from centre | Because it would delete 1 mark|
+| Put more tiles on the middle row | Because it would be earlier to link other tiles on the wall |
+
+### 1.2 Code structures
+Below are a briefly explanation about how the code is working for player's action, pattern lines, floors and grid in the game.
+
+#### 1.2.1 Player actions 
+
+Players' action contains three components 1) action_type 2) factory_id 3) tile_grab
+
+| Player action' s components| Explanation |
+|-----------------|:-------------|
+| action[0] | Action Type (take tiles from a factory or the centre area)|
+| action[1]  | Factory ID number |
+| action[2]  | Tiles information |
+
+For the 1st component of the action, players can take tiles from either a factory or the centre area
+| Action Type | Explanation |
+|-----------------|:-------------|
+| utils.Action.TAKE_FROM_FACTORY | Take tiles from a factory  |
+| utils.Action.TAKE_FROM_CENTRE  | Take tiles from the centre area |
+
+Players can take tiles from factory number 1 to 5. Or the centre area numbered -1.
+| ID number | Explanation |
+|-----------------|:-------------|
+| 0,1,2,3,4 | Take tiles from a factory  |
+| -1  | Take tiles from the centre area |
+
+Tile Grab includes the details about the tiles.
+| Tile Grab | Explanation |
+|-----------------|:-------------|
+| tg.number | How many tiles is taken from a factory or the centre area |
+| tg.tile_type | The colour of the tiles ( BLUE = 0, YELLOW = 1, RED = 2, BLACK = 3, WHITE = 4) |
+| tg.num_to_floor_line |How many picked up tiles put on the pattern line |
+| tile_grab.pattern_line_dest| On which pattern line does those tiles putted on |
+| tile_grab.num_to_floor_line| How many left over tiles put on the floor if pattern line does not have enough spaces|
+
+#### 1.2.2 Pattern Lines
+
+| Code | Explanation |
+|-----------------|:-------------|
+| agent_state.lines_tile[i] | The tiles' colour in the pattern line. ( Empty = -1, BLUE = 0, YELLOW = 1, RED = 2, BLACK = 3, WHITE = 4)|
+| agent_state.lines_number[i]  |How many tiles already exist in the ith pattern line (i = 0,1,2,3,4) |
+
+#### 1.2.3 Floor
+| Code | Explanation |
+|-----------------|:-------------|
+| agent_state.floor| 1 = tile exist; 0 = empty |
+| agent_state.floor_tiles | The tiles' colour on the floor. ( BLUE = 0, YELLOW = 1, RED = 2, BLACK = 3, WHITE = 4) |
+
+#### 1.2.4 Grids
+| Code | Explanation |
+|-----------------|:-------------|
+| grid.scheme| The tile's colour required at each position on the wall |
+| grid.state | If a tile exist at this position on the wall|
+
+## 2. Techniques trade-off
+
+The techniques utilized are:
+
+### 2.1 Enforced Hill Climbing
+
+### 2.2 A*
+
+### 2.3 Q learning
+
+## 3. General Comments
 
 _General comments about the project goes here_
 
-## Comments per topic
+## 4. Comments per topic
 
-## Offense
+## 5. Offense
 
 ## Defense
