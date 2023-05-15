@@ -90,4 +90,12 @@ _General comments about the project goes here_
 
 ## 5. Offense
 
-## Defense
+(1).
+
+## 6. Defense
+
+(1). While coding the agents for Azul game, for the safety consideration, we use function ```copy.deepcopy()``` to duplicates variables. Thus, we will keep the original list unchanged while modify that duplicate list whatever we need. 
+
+(2). During the programming procedure, we will write codes in a easy-to-read manner. To be more specific, we will avoid creating a big chunk contains lots of details within one function. Instead, we will separate the big chunk into several small functions. By doing so, it would be easier for us to debug and keep track the process.  
+
+(3). Because there are three teammates in the group, avoid any potential code conflict is essential. Thus, we decide to start coding on our own branch. Then we will set up a pull request and assign a reviewer. Finally, we merge to the main branch based on the peer review result.  
