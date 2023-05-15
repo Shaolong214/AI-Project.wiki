@@ -7,9 +7,9 @@
 
 ### Demo
 
-![EHC](https://github.com/COMP90054-2023S1/assignment3-azul--team-_70/blob/28e1d79449b002d22bb0b15426c4febb556b2ffb/agents/t_070/images_wiki/EHC.gif)
+![A_star](https://github.com/COMP90054-2023S1/assignment3-azul--team-_70/blob/5410ea3b29016efe5612d73c35950650af6ce157/agents/t_070/images_wiki/A.gif)
 
-#### Competition results: Position - 4/5 | Percentile - 80%
+#### Competition results: Position - xx/xx | Percentile - xx%
 
 ![result 1](images/standing1.png)
 
@@ -17,8 +17,8 @@
 
 | Pros | Cons |
 |-----------------|:-------------|
-| First body part | Second cell  |
-| Second line     | foo          |
+| ... | ... |
+| ... | ... |
 
 ----
 ## My Second Agent - A* 
@@ -29,7 +29,7 @@
 ### Demo
 
 
-#### Competition results: Position - 21/37 | Percentile - 57%
+#### Competition results: Position - xx/xx | Percentile - xx%
 
 ![result 1](images/standing1.png)
 
@@ -37,10 +37,10 @@
 
 | Pros | Cons |
 |-----------------|:-------------|
-| First body part | Second cell  |
-| Second line     | foo          |
+|...|...|
+|...|...|
 
-
+----
 ## My Third Agent - Q Learning
 ----
 
@@ -50,7 +50,7 @@
 
 ![Demo 1](images/splendor_demo1.gif)
 
-#### Competition results: Position - 4/5 | Percentile - 80%
+#### Competition results: Position - xx/xx | Percentile - xx%
 
 ![result 1](images/standing1.png)
 
@@ -58,6 +58,6 @@
 
 | Pros | Cons |
 |-----------------|:-------------|
-| First body part | Second cell  |
-| Second line     | foo          |
+|...| ...|
+| ...| ...|
 ----
