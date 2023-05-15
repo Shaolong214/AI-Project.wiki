@@ -1,4 +1,4 @@
-# AI Method 2 - A*
+# AI Method 2 - Weighted A*(WA*)
 
 Your notes about this part of the project, including acknowledgement, comments, strengths and limitations, etc.
 
@@ -9,7 +9,7 @@ If you use greed best first search, then, you can explain about what is the prob
 If you use MCTS, then, you can explain about what tree policy/simulation policy you used, how many iteration did you run, what is your reward function, the depth of each simulation etc.
 
 # Table of Contents
-- [A*](#A*)
+- [Weighted A*](#WA*)
   * [Motivation](#motivation)
   * [Application](#application)
   * [Solved challenges](#solved-challenges)
@@ -18,7 +18,7 @@ If you use MCTS, then, you can explain about what tree policy/simulation policy 
      - [Disadvantages](#disadvantages)
   * [Future improvements](#future-improvements)
 
-## A*
+## WA*
 
 ### Motivation  
 
@@ -82,6 +82,10 @@ def calculate_g(self, action, state):
 
         return inf
 ```
+g is 
+h is 
+g is more important
+
 
 [Back to top](#table-of-contents)
 
