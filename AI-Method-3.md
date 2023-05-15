@@ -31,6 +31,18 @@ If you use MCTS, then, you can explain about what tree policy/simulation policy 
 
 ### Solved Challenges
 
+**Challenge 1:  The game stops after 3 illegal actions**
+
+The Azul game window can pop out. But due to illegal actions exist, the game will terminal eventually. There are two behaviours we adopted to fix this issue. Firstly, we use the initial 15s to train the Q learning agent. At that training stage, the model selected the proper action but forget to return that selected actions back to the game. So that the game does not know our proper actions and therefore led to illegal actions. Moreover, for the safety consideration, we copy the state variables (i.e., ```next_game_state```  and ```new_state```) under the process of *extract features* and *select actions* respectively. Now, the issue successfully fixed and we can finish the game from the beginning till the end.
+
+**Challenge 2: Weights are not optimal**
+
+The way to decide a suitable 
+
+**Challenge 3: Save trained weights**
+
+After the weights are trained. It should be saved.
+
 [Back to top](#table-of-contents)
 
 
