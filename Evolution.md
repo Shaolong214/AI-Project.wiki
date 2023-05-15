@@ -7,7 +7,7 @@
 
 ### Demo
 
-![EHC](https://github.com/COMP90054-2023S1/assignment3-azul--team-_70/blob/5410ea3b29016efe5612d73c35950650af6ce157/agents/t_070/images_wiki/EHC.gif)
+![EHC](https://github.com/COMP90054-2023S1/assignment3-azul--team-_70/blob/5410ea3b29016efe5612d73c35950650af6ce157/agents/t_070/images_wiki/HC.gif)
 
 #### Competition results: Position - xx/xx | Percentile - xx%
 
