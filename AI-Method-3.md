@@ -61,5 +61,7 @@ Decide a suitable weight for each feature is essential. Thus, our model has a tr
 [Back to top](#table-of-contents)
 
 ### Future improvements  
+...
+Since the state space for action is too large in this azul game, this may not be a good fit for an off-policy algorithm like q learning.
 
 [Back to top](#table-of-contents)
