@@ -21,7 +21,7 @@ This WA* agent was developed and implemented as an upgrade to BFS and HC, and it
 
 The WA* evaluates the priority of each action primarily on the basis of the g and h values shown below：
 
-
+**G-value**
 The g-value is typically the actual cost from the start state to the current state. However, in the Azul game, taking tiles does not actually result in a tangible directly cost. Therefore, I use the number of tiles that will fall on the floor during a single take action, or the number of missing tiles that could not fill up the pattern line, as the cost. That is, the number of tiles taken at a time should ideally satisfy the condition that their number plus the number of tiles already on the pattern line equals the actual number of tiles required to be placed on that pattern line. When this g-value is zero, it means that the number of tiles taken perfectly fills a row of the pattern, and the smaller the value, the closer it is to this goal.
 
 ```python
@@ -42,7 +42,7 @@ def calculate_g(self, action, state):
         return inf
 ```
 
-
+**H-value**
 The h-value is typically the estimat ecost from the current state to the goal state. I set the goal to ensure that in a single take action, the color of the selected tile and the pattern placement should ideally lead to maximizing adjacent tiles on the wall to score more points at the end of the round.
 As shown in the figure below, where agent1 is the WA* agent, at the start of round 4 it can choose to place one black tile on the first row (creating two adjacencies score), or it can choose to place two blue tiles on the second row (also creating two adjacencies score), or it can place two yellow tiles on the second row (creating three adjacencies score). These three actions all result in a g-value of 0, but the third action has a lower h-value, thus receiving a higher priority and therefore being chosen by the agent for execution.
 ![](https://github.com/COMP90054-2023S1/assignment3-azul--team-_70/blob/Jingyuan_Liu_1402044/wiki-template/images/hvalue.png)
@@ -77,20 +77,27 @@ As shown in the figure below, where agent1 is the WA* agent, at the start of rou
             return 4 - adjacency_score
         return inf
 ```
-
-
-
+So the whole process is to first calculate the f-value of the action (g+h = f) for one of the accepted rootstates, then put it in the priority list, then find its successor based on this rootstate and record its f-value in turn and put it in the list. Return the action when it finds f=0 (i.e. the target), or return it when the time is up or the list is empty an action with the smallest f.
 
 [Back to top](#table-of-contents)
 
 ### Solved Challenges
 
+Some difficulties encountered in the design and implementation process firstly involved the design of the h-value. In algorithms like A*, it's difficult to simulate the actions after one step, so more distant goals cannot take effect. After further studying the rules and content of the Azul game, I designed the current goal. This goal conforms to the thought process of WA* (Weighted A*) and can also have a certain impact on the outcome.
+
+On the other hand, there's the implementation of this idea, especially when it comes to calling functions within the Azul game to obtain the necessary information. This requires extensive reading of files like azul_model.
+
 [Back to top](#table-of-contents)
 
 
 ### Trade-offs  
-#### *Advantages*  
+In the initial implementation process of this agent, only the g-value was designed. However, with a deeper understanding of the game, I designed the current h-value and confirmed through testing that this h-value indeed helps improve the agent's performance.
+As shown in the figure below (not provided), agent0 is the current WA* (Weighted A*), while agent1 is the A* with only g-value. It can be seen that this h-value does indeed affect its action selection, resulting in WA* obtaining more points at the end of each sub-round, and it is also easier to quickly reach the game's end condition (completing the placement of any row on the wall).
+<img src="https://github.com/COMP90054-2023S1/assignment3-azul--team-_70/blob/Jingyuan_Liu_1402044/wiki-template/images/compareh.png" width="500" height="300">
+![](https://github.com/COMP90054-2023S1/assignment3-azul--team-_70/blob/Jingyuan_Liu_1402044/wiki-template/images/compareh1.png)
+However, considering that the g-value is more important in the actual game process, I allocated 1.5 times the weight to it to improve the agent's performance, and this has been validated in actual testing with a score of 13:7, superior to the normal A* without weight.
 
+#### *Advantages*  
 
 #### *Disadvantages*
 
