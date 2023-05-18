@@ -49,7 +49,8 @@
 
 ### Demo
 
-![Demo 1](images/splendor_demo1.gif)
+![QL](https://github.com/COMP90054-2023S1/assignment3-azul--team-_70/blob/61cb6196667af1be9c5dbac98e7b6f17b624e0a5/agents/t_070/images_wiki/QLearning.gif)
+
 
 #### Competition results: Position - xx/xx | Percentile - xx%
 
