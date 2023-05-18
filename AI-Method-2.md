@@ -1,13 +1,5 @@
 # AI Method 2 - Weighted A*(WA*)
 
-Your notes about this part of the project, including acknowledgement, comments, strengths and limitations, etc.
-
-You **do not** need to explain the algorithm. Please tell us how you used it and how you applied it in your team.
-
-If you use greed best first search, then, you can explain about what is the problem (state space model, especially how you define the state, how your define the goal), and heuristic function (as specific as possible) that you used. 
-
-If you use MCTS, then, you can explain about what tree policy/simulation policy you used, how many iteration did you run, what is your reward function, the depth of each simulation etc.
-
 # Table of Contents
 - [Weighted A*](#WA*)
   * [Motivation](#motivation)
@@ -21,11 +13,17 @@ If you use MCTS, then, you can explain about what tree policy/simulation policy 
 ## WA*
 
 ### Motivation  
-
+This WA* agent was developed and implemented as an upgrade to BFS and HC, and it addresses some of the shortcomings of these previous agents and does result in better performance.
 
 [Back to top](#table-of-contents)
 
 ### Application  
+
+The WA* evaluates the priority of each action primarily on the basis of the g and h values shown below：
+
+
+The g-value is typically the actual cost from the start state to the current state. However, in the Azul game, taking tiles does not actually result in a tangible directly cost. Therefore, I use the number of tiles that will fall on the floor during a single take action, or the number of missing tiles that could not fill up the pattern line, as the cost. That is, the number of tiles taken at a time should ideally satisfy the condition that their number plus the number of tiles already on the pattern line equals the actual number of tiles required to be placed on that pattern line. When this g-value is zero, it means that the number of tiles taken perfectly fills a row of the pattern, and the smaller the value, the closer it is to this goal.
+
 ```python
 def calculate_g(self, action, state):
         
@@ -45,6 +43,11 @@ def calculate_g(self, action, state):
         return inf
 
 ```
+The h-value is typically the estimat ecost from the current state to the goal state. I set the goal to ensure that in a single take action, the color of the selected tile and the pattern placement should ideally lead to maximizing adjacent tiles on the wall to score more points at the end of the round.
+As shown in the figure below, where agent1 is the WA* agent, at the start of round 4 it can choose to place one black tile on the first row (creating two adjacencies score), or it can choose to place two blue tiles on the second row (also creating two adjacencies score), or it can place two yellow tiles on the second row (creating three adjacencies score). These three actions all result in a g-value of 0, but the third action has a lower h-value, thus receiving a higher priority and therefore being chosen by the agent for execution.
+![](https://github.com/COMP90054-2023S1/assignment3-azul--team-_70/blob/Jingyuan_Liu_1402044/wiki-template/images/hvalue.png)
+![](https://github.com/COMP90054-2023S1/assignment3-azul--team-_70/blob/Jingyuan_Liu_1402044/wiki-template/images/compareh1.png)
+
 
 ```python
     def calculate_h(self, action,state):
