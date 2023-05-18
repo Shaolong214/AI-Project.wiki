@@ -77,6 +77,7 @@ As shown in the figure below, where agent1 is the WA* agent, at the start of rou
             return 4 - adjacency_score
         return inf
 ```
+  
 So the whole process is to first calculate the f-value of the action (g+h = f) for one of the accepted rootstates, then put it in the priority list, then find its successor based on this rootstate and record its f-value in turn and put it in the list. Return the action when it finds f=0 (i.e. the target), or return it when the time is up or the list is empty an action with the smallest f.
 
 [Back to top](#table-of-contents)
@@ -97,12 +98,14 @@ As shown in the figure below(After first round and after second round), agent0 i
 ![](https://github.com/COMP90054-2023S1/assignment3-azul--team-_70/blob/Jingyuan_Liu_1402044/wiki-template/images/compareh1.png)
 However, considering that the g-value is more important in the actual game process, I allocated 1.5 times the weight to it to improve the agent's performance, and this has been validated in actual testing with a score of 13:7, superior to the normal A* without weight.
 
-#### *Advantages*  
 
-#### *Disadvantages*
 
 [Back to top](#table-of-contents)
 
 ### Future improvements  
+This WA* with the current h-value setting does indeed outperform BFS and HC in terms of performance, but it still falls short in some situations. For example, when the round is about to end with only centre-1 have tiles, it's basically very difficult to place the tiles perfectly on the pattern. Therefore, the strategy at this stage should be to consider the remaining types and quantities of tiles in the centre, and calculate the possible remaining pick-up times, so as to make the opponent pick up more remaining tiles for deduction points, or to avoid getting deducted points ourselves.
+
+A possible improvement could be to add more h-values to make this WA* take into account more complex situations (including opponents). 
+However, because algorithms like A* can't simulate and contemplate multiple steps or the more distant future, its potential for improvement is relatively limited.
 
 [Back to top](#table-of-contents)
