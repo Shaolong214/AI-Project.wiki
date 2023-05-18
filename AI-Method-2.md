@@ -93,7 +93,7 @@ On the other hand, there's the implementation of this idea, especially when it c
 ### Trade-offs  
 In the initial implementation process of this agent, only the g-value was designed. However, with a deeper understanding of the game, I designed the current h-value and confirmed through testing that this h-value indeed helps improve the agent's performance.
 As shown in the figure below (not provided), agent0 is the current WA* (Weighted A*), while agent1 is the A* with only g-value. It can be seen that this h-value does indeed affect its action selection, resulting in WA* obtaining more points at the end of each sub-round, and it is also easier to quickly reach the game's end condition (completing the placement of any row on the wall).
-<img src="https://github.com/COMP90054-2023S1/assignment3-azul--team-_70/blob/Jingyuan_Liu_1402044/wiki-template/images/compareh.png" width="500" height="300">
+![](https://github.com/COMP90054-2023S1/assignment3-azul--team-_70/blob/Jingyuan_Liu_1402044/wiki-template/images/compareh.png)
 ![](https://github.com/COMP90054-2023S1/assignment3-azul--team-_70/blob/Jingyuan_Liu_1402044/wiki-template/images/compareh1.png)
 However, considering that the g-value is more important in the actual game process, I allocated 1.5 times the weight to it to improve the agent's performance, and this has been validated in actual testing with a score of 13:7, superior to the normal A* without weight.
 
