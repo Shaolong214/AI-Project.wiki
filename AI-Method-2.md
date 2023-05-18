@@ -6,8 +6,6 @@
   * [Application](#application)
   * [Solved challenges](#solved-challenges)
   * [Trade-offs](#trade-offs)     
-     - [Advantages](#advantages)
-     - [Disadvantages](#disadvantages)
   * [Future improvements](#future-improvements)
 
 ## WA*
