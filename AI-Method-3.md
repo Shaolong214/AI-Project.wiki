@@ -34,9 +34,9 @@ Furthermore, the use of a linear combination of features facilitates interpretab
 
 The myAgent class represents the reinforcement learning agent. It has several instance variables and methods for learning and decision-making:
 
-__init__: Initialises the agent with its ID, game rules, and learning parameters. This function also sets up the agent's grid state, weight vector, and tile count.
+```__init__```: Initialises the agent with its ID, game rules, and learning parameters. This function also sets up the agent's grid state, weight vector, and tile count.
 
-save_weights & load_weights: These methods save the current weight vector to a JSON file and load it back, allowing the agent to retain its learning progress across multiple game sessions.
+`save_weights` & `load_weights`: These methods save the current weight vector to a JSON file and load it back, allowing the agent to retain its learning progress across multiple game sessions.
 
 get_legal_actions: This function retrieves all legal actions for a given state.
 
