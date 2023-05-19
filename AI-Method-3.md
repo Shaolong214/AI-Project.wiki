@@ -31,6 +31,7 @@ Furthermore, the use of a linear combination of features facilitates interpretab
 
 ### Application  
 **Class Definition**
+
 The myAgent class represents the reinforcement learning agent. It has several instance variables and methods for learning and decision-making:
 
 __init__: Initialises the agent with its ID, game rules, and learning parameters. This function also sets up the agent's grid state, weight vector, and tile count.
@@ -52,6 +53,7 @@ best_action: This function selects the action with the highest Q-value. If there
 calculate_reward: This function calculates the reward for an action based on the features extracted from the current game state and the action.
 
 **Learning Parameters**
+
 The agent uses several parameters to control its learning process:
 
 alpha (learning rate): Determines the extent to which newly acquired information overrides old information. A high alpha allows the agent to learn quickly, but it may also cause it to forget useful past knowledge.
@@ -63,6 +65,7 @@ epsilon (exploration rate): Controls the balance between exploration and exploit
 epsilon_min & epsilon_decay: These parameters control the decay of epsilon. The agent continues to explore at a decreasing rate until epsilon reaches epsilon_min.
 
 **Feature Extraction**
+
 The extract_features function is critical for the agent's decision-making process. It extracts three key features from the game state and action:
 
 complete_pattern_lines_added: The difference in the number of completed pattern lines between the current and next state.
@@ -74,19 +77,23 @@ bonus_change: The change in bonuses (row, column, and set bonuses) between the c
 The agent uses these features to estimate the Q-value of a state-action pair and to# The text is cut-off, the assistant needs to finish the sentence before moving forward with the report
 
 **Q-Value Calculation**
+
 The get_q_value function calculates the Q-value for a state-action pair. It extracts the features from the state-action pair and multiplies each feature value by its corresponding weight from the weight vector. The Q-value is the sum of these products. This Q-value represents the expected future reward of taking a certain action in a certain state, based on the agent's current knowledge.
 
 **Weight Vector Update**
+
 The update_weight_vector function uses the temporal difference learning rule to update the weight vector. It first calculates the difference (delta) between the updated Q-value estimate and the old Q-value. The updated Q-value estimate is the sum of the current reward and the discounted maximum Q-value of the next state.
 
 The function then updates the weight of each feature by adding the product of alpha, delta, and the feature value to the old weight. This update rule encourages the agent to increase the weight of features that lead to higher rewards and decrease the weight of features that lead to lower rewards.
 
 **Action Selection**
+
 The SelectAction function uses an epsilon-greedy strategy to choose an action. If the agent is not in training mode, it simply chooses the action with the highest Q-value. In training mode, the agent chooses a random action with probability epsilon (exploration) and the action with the highest Q-value with probability 1 - epsilon (exploitation).
 
 As the agent gains experience, epsilon decays, causing the agent to gradually shift from exploration to exploitation. This strategy allows the agent to explore the action space sufficiently in the early stages of learning while exploiting its learned knowledge in the later stages.
 
 **Reward Calculation**
+
 The calculate_reward function calculates the reward for an action based on the features extracted from the game state and the action. It gives a positive reward for each completed pattern line added and each bonus change, and a negative reward for each floor score change. If none of these conditions are met, it assigns a default negative reward, encouraging the agent to avoid actions that do not change the game state beneficially.
 
 [Back to top](#table-of-contents)
