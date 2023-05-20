@@ -11,7 +11,7 @@
 ## WA*
 
 ### Motivation  
-This WA* agent was developed and implemented as an upgrade to BFS and HC, and it addresses some of the shortcomings of these previous agents and does result in better performance.
+This WA* agent was developed and implemented as an upgrade to BFS and DFS, and it addresses some of the shortcomings of these previous agents and does result in better performance.
 
 [Back to top](#table-of-contents)
 
@@ -101,7 +101,7 @@ However, considering that the g-value is more important in the actual game proce
 [Back to top](#table-of-contents)
 
 ### Future improvements  
-This WA* with the current h-value setting does indeed outperform BFS and HC in terms of performance, but it still falls short in some situations. For example, when the round is about to end with only centre-1 have tiles, it's basically very difficult to place the tiles perfectly on the pattern. Therefore, the strategy at this stage should be to consider the remaining types and quantities of tiles in the centre, and calculate the possible remaining pick-up times, so as to make the opponent pick up more remaining tiles for deduction points, or to avoid getting deducted points ourselves.
+This WA* with the current h-value setting does indeed outperform BFS and DFS in terms of performance, but it still falls short in some situations. For example, when the round is about to end with only centre-1 have tiles, it's basically very difficult to place the tiles perfectly on the pattern. Therefore, the strategy at this stage should be to consider the remaining types and quantities of tiles in the centre, and calculate the possible remaining pick-up times, so as to make the opponent pick up more remaining tiles for deduction points, or to avoid getting deducted points ourselves.
 
 A possible improvement could be to add more h-values to make this WA* take into account more complex situations (including opponents). 
 However, because algorithms like A* can't simulate and contemplate multiple steps or the more distant future, its potential for improvement is relatively limited.
