@@ -1,65 +1,227 @@
 # Evolution of the approach
 
-## My First Agent - Hill Climbing
+# Table of Contents
+- [Overall situation on leader board](#Overall-situation-on-leader-board)
+- [Weighted A* VS Random agent](#Weighted-A-VS-Random-agent)
+  * [Demo](#demo)
+  * [Zoom in](#zoom-in)
+  * [Analysis](#Analysis)
+- [Weighted A* VS Breadth First Search (without goal)](#Weighted-A-VS-Breadth-First-Search-without-goal)
+  * [Demo](#demo)
+  * [Zoom in](#zoom-in)
+  * [Analysis](#Analysis)
+- [Weighted A* VS Depth First Search (with goal)](#Weighted-A-VS-Depth-First-Search-with-goal)
+  * [Demo](#demo)
+  * [Zoom in](#zoom-in)
+  * [Analysis](#Analysis)
+- [Weighted A* VS Q Learning](#Weighted-A-VS-Q-Learning)
+  * [Demo](#demo)
+  * [Zoom in](#zoom-in)
+  * [Analysis](#Analysis)
+- [Q Learning VS Random Agent](#Q-Learning-VS-Random-Agent)
+  * [Demo](#demo)
+  * [Zoom in](#zoom-in)
+  * [Analysis](#Analysis)
+- [Q Learning VS Depth First Search (with goal)](#Q-Learning-VS-Depth-First-Search-with-goal)
+  * [Demo](#demo)
+  * [Zoom in](#zoom-in)
+  * [Analysis](#Analysis)
+- [Depth First Search (with goal) VS Random Agent](#Q-Learning-VS-Random-Agent)
+  * [Demo](#demo)
+  * [Zoom in](#zoom-in)
+  * [Analysis](#Analysis)
+
+
+## Overall situation on leader board
+
+#### Best approach competition results: Position - xx/xx | Percentile - xx% 
+
+--leave a space for image--
+
+[Back to top](#table-of-contents)
+
+
+
+## Weighted A* VS Random agent
 ----
 
-... ...
+Firstly, comparing weighted A* agent with a random agent.
 
 ### Demo
 
-![HC](https://github.com/COMP90054-2023S1/assignment3-azul--team-_70/blob/61cb6196667af1be9c5dbac98e7b6f17b624e0a5/agents/t_070/images_wiki/HC.gif)
+[Back to top](#table-of-contents)
 
-#### Competition results: Position - xx/xx | Percentile - xx%
+#### Competition results: 
 
-![result 1](images/standing1.png)
+[Back to top](#table-of-contents)
 
-#### Strategy summary
+#### Zoom in  
+
+[Back to top](#table-of-contents)
+
+#### Analysis
 
 | Pros | Cons |
 |-----------------|:-------------|
 | ... | ... |
 | ... | ... |
 
-----
-## My Second Agent - A* 
-----
+[Back to top](#table-of-contents)
 
-... ...
+----
+## Weighted A* VS Breadth First Search (without goal)
+----
 
 ### Demo
 
-![A_star](https://github.com/COMP90054-2023S1/assignment3-azul--team-_70/blob/5410ea3b29016efe5612d73c35950650af6ce157/agents/t_070/images_wiki/A.gif)
+[Back to top](#table-of-contents)
 
-#### Competition results: Position - xx/xx | Percentile - xx%
+#### Competition results: 
 
-![result 1](images/standing1.png)
+[Back to top](#table-of-contents)
 
-#### Strategy summary
+#### Zoom in  
+
+[Back to top](#table-of-contents)
+
+#### Analysis
 
 | Pros | Cons |
 |-----------------|:-------------|
-|...|...|
-|...|...|
+| ... | ... |
+| ... | ... |
+
+[Back to top](#table-of-contents)
+
 
 ----
-## My Third Agent - Q Learning
+## Weighted A* VS Depth First Search (with goal)
 ----
-
-... ...
 
 ### Demo
 
-![QL](https://github.com/COMP90054-2023S1/assignment3-azul--team-_70/blob/a9e13be848f956f93764cb477381f1142160cd32/agents/t_070/images_wiki/QLearning.gif)
+[Back to top](#table-of-contents)
 
+#### Competition results: 
 
-#### Competition results: Position - xx/xx | Percentile - xx%
+[Back to top](#table-of-contents)
 
-![result 1](images/standing1.png)
+#### Zoom in  
 
-#### Strategy summary
+[Back to top](#table-of-contents)
+
+#### Analysis
 
 | Pros | Cons |
 |-----------------|:-------------|
-|...| ...|
-| ...| ...|
+| ... | ... |
+| ... | ... |
+
+[Back to top](#table-of-contents)
+
+
+
 ----
+## Weighted A* VS Q Learning
+----
+
+### Demo
+
+[Back to top](#table-of-contents)
+
+#### Competition results: 
+
+[Back to top](#table-of-contents)
+
+#### Zoom in  
+
+[Back to top](#table-of-contents)
+
+#### Analysis
+
+| Pros | Cons |
+|-----------------|:-------------|
+| ... | ... |
+| ... | ... |
+
+[Back to top](#table-of-contents)
+
+
+
+----
+## Q Learning VS Random Agent
+----
+
+### Demo
+
+[Back to top](#table-of-contents)
+
+#### Competition results: 
+
+[Back to top](#table-of-contents)
+
+#### Zoom in  
+
+[Back to top](#table-of-contents)
+
+#### Analysis
+
+| Pros | Cons |
+|-----------------|:-------------|
+| ... | ... |
+| ... | ... |
+
+[Back to top](#table-of-contents)
+
+
+
+
+----
+## Q Learning VS DFS
+----
+### Demo
+
+[Back to top](#table-of-contents)
+
+#### Competition results: 
+
+[Back to top](#table-of-contents)
+
+#### Zoom in  
+
+[Back to top](#table-of-contents)
+
+#### Analysis
+
+| Pros | Cons |
+|-----------------|:-------------|
+| ... | ... |
+| ... | ... |
+
+[Back to top](#table-of-contents)
+
+
+----
+## DFS VS Random Agent 
+----
+
+### Demo
+
+[Back to top](#table-of-contents)
+
+#### Competition results: 
+
+[Back to top](#table-of-contents)
+
+#### Zoom in  
+
+[Back to top](#table-of-contents)
+
+#### Analysis
+
+| Pros | Cons |
+|-----------------|:-------------|
+| ... | ... |
+| ... | ... |
+
+[Back to top](#table-of-contents)
