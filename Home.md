@@ -23,16 +23,9 @@
 * Shaolong Xu - shaolongx@student.unimelb.edu.au - 1067946
 
 
-## Useful links - Wiki features
+## Wiki link
 
-This wiki uses the [Markdown](https://github.com/adam-p/markdown-here/wiki/Markdown-Cheatsheet) syntax. 
-
+This Wiki was referring from the [Markdown](https://github.com/adam-p/markdown-here/wiki/Markdown-Cheatsheet) syntax guidance. Our wiki can clone as below:
 ```
 $ git clone https://github.com/COMP90054-2023S1/assignment3-azul--team-_70.wiki.git
-```
-
-## Syntax highlighting
-
-```python
-
 ```
