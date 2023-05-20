@@ -6,8 +6,7 @@
   * [Application](#application)
   * [Solved challenges](#solved-challenges)
   * [Trade-offs](#trade-offs)     
-     - [Advantages](#advantages)
-     - [Disadvantages](#disadvantages)
+     - [Advantages & disadvantage](#advantages-disadvantage)
   * [Future improvements](#future-improvements)
 
 ## Depth-first search
@@ -49,10 +48,8 @@ If the agent's action is not ```ENDROUND``` and ```STARTROUND```, the DFS will c
             color_of_tiles = tile_grab.tile_type
             put_pattern_num = tile_grab.num_to_pattern_line
             patternLine_index = tile_grab.pattern_line_dest + 1
+            factory_index = action[1] + 1
             put_foor_num = tile_grab.num_to_floor_line
-            currentFilled = self.agent_state.lines_number[put_pattern_num-1]
-            colorOnLine = self.agent_state.lines_tile[put_pattern_num-1]
-            leftOver = patternLine_index - currentFilled
             # if no tile put on floor
             if put_foor_num == 0 : 
                 return True
@@ -61,16 +58,34 @@ If the agent's action is not ```ENDROUND``` and ```STARTROUND```, the DFS will c
                 return True
             # if the new picked up tiles can exact full fill the left over spaces in any pattern line
             if put_foor_num == 0  and number_of_tiles != put_pattern_num:
-                if colorOnLine == color_of_tiles:
-                    if leftOver   == number_of_tiles:
-                        return True                
-            else:    
+                for i in range(1,6):
+                    if self.agent_state.lines_tile[i] == color_of_tiles:
+                        currentFilled = self.agent_state.lines_number[i]
+                        leftOver = patternLine_index - currentFilled
+                        if leftOver   == number_of_tiles:
+                            return True
+            else:
                 return False
 ```
+
+The goals are successfully preformed when DFS agent play against [random Agent](https://github.com/COMP90054-2023S1/assignment3-azul--team-_70/blob/master/agents/generic/random.py).  
+
+*Situation 1:* achieving the goal, pick up number of tiles to full fill the left over pattern line spaces
+
+Before: there is only one yellow tile on pattern line 3.
+![](https://github.com/COMP90054-2023S1/assignment3-azul--team-_70/blob/a001836d6e7fd27042d7f30ea271b332f8b8995d/agents/t_070/images_wiki/dfs1.png)
+
+After perform the action *put 2 yellow tiles*, there are 3 pattern yellow tiles on pattern line 3.
+![](https://github.com/COMP90054-2023S1/assignment3-azul--team-_70/blob/a001836d6e7fd27042d7f30ea271b332f8b8995d/agents/t_070/images_wiki/dfs2.png)
+
+*Situation 2:* achieving the goal, pick up number of tiles to exact full fill the pattern line spaces
+There are 4 red tiles on pattern line 4.
+![](https://github.com/COMP90054-2023S1/assignment3-azul--team-_70/blob/a001836d6e7fd27042d7f30ea271b332f8b8995d/agents/t_070/images_wiki/dfs3.png)
 
 **No heuristic**
 
 Because DFS is a blind searching algorithm, thus I did not have any preference among features. In other words, there is not a clear indicator for an agent to consider. For example, the feature "do not put any tiles on floor" is more important than (or not as important as) "pick up the number of tiles exact match the pattern line index".
+
 
 [Back to top](#table-of-contents)
 
