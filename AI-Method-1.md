@@ -91,6 +91,10 @@ Because DFS is a blind searching algorithm, thus I did not have any preference a
 
 ### Solved Challenges
 
+**How to define the goals**
+
+To pre-define reasonable goals require a complete understanding about Azul game rules. However, as a person who never played such desk game before, I have no sense what it is going on at the very beginning. Thus, I start watching the [Azul game rule](https://www.ultraboardgames.com/azul/game-rules.php). After that I noticed that I need to make sure my agent delete as less marks as it can. And to achieve this expectation, I need to make sure the agent does not put tile on the floor at all. This indicates that the agent need to pick up the number of tiles which can exact full fill the pattern line. Thus, I set the rule as describe above.
+
 [Back to top](#table-of-contents)
 
 ### Trade-offs  
