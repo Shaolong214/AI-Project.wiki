@@ -1,11 +1,11 @@
 # Analysis of the problem
 
+The overall goal of this project is to create an agent to win the Azul game as many times as it can. Thus, firstly, as stated in section 1, a clear understanding about the coding structures and Azul game rules is essential. After that, it is time to generate an overall idea about how to define the agent's searching behaviour to make the agent win the game, as stated in section 2. Finally general comments in section 3.
+
 ## 1. Problem Analysis
 
-To solve the problem, a clear understanding about the coding structures and game rules for the game is essential. 
-
 ### 1.1 Goals 
-To win the game, a player need to get a higher score when the game is over. Game over indicates that the players run out of the tiles or one player full filled one row on the wall. To realise that, the following goals are worth considering during each round.   
+To win the game, a player need to get a higher score when the game is over. Game over indicates that the players run out of the tiles or one player full filled one row (or one column) on the wall. To realise that, the following goals are worth considering during each round.   
 
 | Game Goals| Explanation |
 |-----------------|:-------------|
@@ -72,27 +72,21 @@ Tile Grab includes the details about the tiles.
 
 The techniques utilized are:
 
-### 2.1 Enforced Hill Climbing
+### 2.1 Blind searching
 
-This approach is straightforward and easy to implement. It could be a good starting point to be familiar with the game rules and code structures when facing the specific situation of Azul game. However, as the payoff of simplicity, this approach is far not good enough to participate class competition.
+Depth-first search (DFS) approach is straightforward and easy to implement. It could be a good starting point to be familiar with the game rules and code structures when facing the specific situation of Azul game. However, there are payoffs of the simplicity. Generally speaking, this approach can perform better than a random agent. This is because, instead of completely random choosing the next action, DFS agent will take pre-defined goals into consideration. But, as it does not have any preference among the goals, it will not perform better than for example a heuristic searching agent. 
 
-### 2.2 A*
-A* is an relative advanced approach. It contains reasonable heuristic and cost functions. Comparing with Enforced Hill Climbing, A* will force agent to make more reasonable decisions. And therefore earn more points.
+### 2.2 Weighted A*
+A* is a relative advanced approach. It contains reasonable heuristic and cost functions. Comparing with blind searching, A* will force agent to make more reasonable decisions by comparing the heuristic value for each action. And therefore earn more points. However, it can only consider one step further about the agent's behaviour. It means that it does not have a continuous thinking about what will happen from now on to for example five steps further. 
 
 ### 2.3 Q learning
-Q learning training different weights to different goals (features). 
+Q learning approach is also a relative advanced approach. It trains different weights to different goals (features). By keep iteratively update the weight value for each feature from each chosen action. The agent's performance will improve accordingly. The approach only need to consider a subset of the states which make less complexity for programming.
+
+### 2.4. Other approach tried
+
+We also tried Monte Carlo tree search (MCTS) and Markov decision process (MDP). However, we did not fully create those kind of agents. For MDP, we stuck at creating transition set P(s'|s). This is because not like the maze moving behaviour (up/down/left/right). There are way many states. For example, one of the transition could be ```P(s' = line 1 exist 1 tile | s = 1st line empty, a = pick up 1 tile)``` or ```P(s' = line 2 exist 2 tiles| s = 2nd line exist 1 tile, a = pick up 1 same coloured tile)```. Apart from the fact that the agent could pick up any number of tiles from centre or the factory. The agent can also put any number of tiles to any pattern line or floor. Moreover, the pattern line index could chosen from one to five, similar for the wall index and the tiles colour. For the MCTS, we have an overall idea, but stuck at linking the selection, expansion, simulation and backpropagation to work together in the real coding performance. 
 
 ## 3. General Comments
-
-_General comments about the project goes here_
-
-## 4. Comments per topic
-
-## 5. Offense
-
-(1).
-
-## 6. Defense
 
 (1). While coding the agents for Azul game, for the safety consideration, we use function ```copy.deepcopy()``` to duplicates variables. Thus, we will keep the original list unchanged while modify that duplicate list whatever we need. 
 
