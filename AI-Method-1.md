@@ -27,7 +27,7 @@ A DFS is using a stack to achieve the last in first out (LIFO) feature. This is 
 |--------------|--------|---------|---------------|:-------------|
 |0| pick up 1 white tile from factory 1 and put on pattern line 1| full filled factory| empty pattern lines | empty wall |
 |1| pick up 3 red tile from factory 4 and put on pattern line 4| factory 1 disappeared 1 white tile| empty pattern lines| 1st row of wall filled with 1 white tile|
-|1| pick up 2 blue tile from factory 3 and put on pattern line 2| factory 1 disappeared 1 white tile; factory 4 disappeared 3 red tiles| 4th pattern line filled with 3 red tiles| 1st row of wall filled with 1 white tile|
+|2| pick up 2 blue tile from factory 3 and put on pattern line 2| factory 1 disappeared 1 white tile; factory 4 disappeared 3 red tiles| 4th pattern line filled with 3 red tiles| 1st row of wall filled with 1 white tile|
 |...|...|...|...|...|
 
 **Define goals**
@@ -105,7 +105,7 @@ Depth-first search approach is a straightforward approach which is easy to imple
 
 To be more specific, comparing with Monte-Carlo tree search method, it does not need to create a separate Q-table to update the indicators after each iteration. In other words, DFS will not save the value for *pick up 1 white tile from factory 1 and put on pattern line 1*. And it is therefore cannot clarify if *pick up 1 white tile from factory 1 and put on pattern line 1* is better than *pick up 1 white tile from factory 1 and put on pattern line 3*. 
 
-Comparing with heuristic method, it does not need to create the heuristic or cost values for each action and state. In other words, DFS will not have any preference if the action "do not put tiles on the floor" is more important the the action "pick up the number of tiles which can exact match the pattern line index".
+Comparing with heuristic method, it does not need to create the heuristic or cost values for each action and state. In other words, DFS will not have any preference if the action "do not put tiles on the floor" is more important than the action "pick up the number of tiles which can exact match the pattern line index".
 
 
 [Back to top](#table-of-contents)
