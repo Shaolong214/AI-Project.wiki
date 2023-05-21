@@ -21,7 +21,7 @@ The WA* evaluates the priority of each action primarily on the basis of the g an
 
 **G-value**  
 This g value is calculated based on the number of tiles taken and the adjacency score of the right wall.   
-1. Therefore, the first part is use the number of tiles that will fall on the floor during a single take action, or the number of missing tiles that could not fill up the pattern line, as the cost. That is, the number of tiles taken at a time should ideally satisfy the condition that their number plus the number of tiles already on the pattern line equals the actual number of tiles required to be placed on that pattern line. When this g-value is zero, it means that the number of tiles taken perfectly fills a row of the pattern, and the smaller the value, the closer it is to this goal.
+1.Therefore, the first part is use the number of tiles that will fall on the floor during a single take action, or the number of missing tiles that could not fill up the pattern line, as the cost. That is, the number of tiles taken at a time should ideally satisfy the condition that their number plus the number of tiles already on the pattern line equals the actual number of tiles required to be placed on that pattern line. When this g-value is zero, it means that the number of tiles taken perfectly fills a row of the pattern, and the smaller the value, the closer it is to this goal.
 
 ```python
         # Make the number of tiles taken match the pattern empty space that can be put as closely as possible 
