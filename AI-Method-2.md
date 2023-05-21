@@ -35,7 +35,6 @@ Therefore, the first part is use the number of tiles that will fall on the floor
             agent_state = state.agents[self.id]
             existing_tiles = agent_state.lines_number[pattern_line_dest]
             excess_tiles = number_of_tiles + existing_tiles - (pattern_line_dest + 1)
-            #print(excess_tiles)
 ```
 
  
@@ -113,7 +112,7 @@ WA* (set the previous g and h as a whole to the new g, i.e. consider your own be
 In the process of designing the second version of A*, I thought about how h should be designed and also tested setting the colours to h value (to get bonuses for completing five colours), but this was not a good goal. After a lot of modifications, with a deeper understanding of the game, I came up with the current adjacency score and confirmed through testing that this h-value indeed helps improve the agent's performance. As shown in the figure below(After first round and after second round), agent0 is the current WA* (Weighted A*), while agent1 is the A* with only g-value. It can be seen that this h-value does indeed affect its action selection, resulting in WA* obtaining more points at the end of each sub-round, and it is also easier to quickly reach the game's end condition (completing the placement of any row on the wall).
 ![](https://github.com/COMP90054-2023S1/assignment3-azul--team-_70/blob/Jingyuan_Liu_1402044/wiki-template/images/compareh.png)
 ![](https://github.com/COMP90054-2023S1/assignment3-azul--team-_70/blob/Jingyuan_Liu_1402044/wiki-template/images/compareh1.png)
-
+The other debugging was about the weights, including the number of tiles taken and the adjacency score, as well as the overall g and h. The current weights were arrived at after a lot of debugging, and the more desirable results were obtained.  
 And finally the enhancement effect regarding the behavioural design of the opponent is actually minimal, because it is impossible to simulate and think about the second or third step in an algorithm like Astar, so it can only achieve the goal of interfering with the opponent in very few cases.
 
 
@@ -123,7 +122,5 @@ And finally the enhancement effect regarding the behavioural design of the oppon
 ### Future improvements  
 This WA* with the current h-value setting does indeed outperform BFS and DFS in terms of performance, but it still falls short in some situations. For example, when the round is about to end with only centre-1 have tiles, it's basically very difficult to place the tiles perfectly on the pattern. Therefore, the strategy at this stage should be to consider the remaining types and quantities of tiles in the centre, and calculate the possible remaining pick-up times, so as to make the opponent pick up more remaining tiles for deduction points, or to avoid getting deducted points ourselves.
 
-A possible improvement could be to add more h-values to make this WA* take into account more complex situations (including opponents). 
-However, because algorithms like A* can't simulate and contemplate multiple steps or the more distant future, its potential for improvement is relatively limited.
 
 [Back to top](#table-of-contents)
