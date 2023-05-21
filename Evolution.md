@@ -22,7 +22,7 @@
 ## A* VS Random agent
 ----
 
-Firstly, comparing weighted A* agent with a random agent.
+Firstly, comparing A* agent with a random agent.
 
 ### Demo
 
@@ -34,7 +34,7 @@ Firstly, comparing weighted A* agent with a random agent.
 
 | Agent 0: Random Agent| Agent 1: A*|
 |-----------------|:-------------|
-| 40 | 0|
+| 0 | 40|
 
 [Back to top](#table-of-contents)
 
@@ -109,7 +109,7 @@ In the final round, the advantage of considering the priority of pattern line is
 
 #### Competition results: 
 
-| Agent 0: A*| Agent 1: DFS|
+| Agent 0: A*| Agent 1: Q Learning|
 |-----------------|:-------------|
 | 40 | 0|
 
@@ -153,7 +153,9 @@ Although both Q learning avoid to put tiles directly on the floor in most of the
 [Back to top](#table-of-contents)
 
 #### Competition results: 
-
+| Agent 0: WA*| Agent 1: A*|
+|-----------------|:-------------|
+| 55 | 29|
 [Back to top](#table-of-contents)
 
 #### Zoom in  
