@@ -21,7 +21,7 @@ The WA* evaluates the priority of each action primarily on the basis of the g an
 
 **G-value**  
 This g value is calculated based on the number of tiles taken and the adjacency score of the right wall.   
-Therefore, the first part is use the number of tiles that will fall on the floor during a single take action, or the number of missing tiles that could not fill up the pattern line, as the cost. That is, the number of tiles taken at a time should ideally satisfy the condition that their number plus the number of tiles already on the pattern line equals the actual number of tiles required to be placed on that pattern line. When this g-value is zero, it means that the number of tiles taken perfectly fills a row of the pattern, and the smaller the value, the closer it is to this goal.
+1. Therefore, the first part is use the number of tiles that will fall on the floor during a single take action, or the number of missing tiles that could not fill up the pattern line, as the cost. That is, the number of tiles taken at a time should ideally satisfy the condition that their number plus the number of tiles already on the pattern line equals the actual number of tiles required to be placed on that pattern line. When this g-value is zero, it means that the number of tiles taken perfectly fills a row of the pattern, and the smaller the value, the closer it is to this goal.
 
 ```python
         # Make the number of tiles taken match the pattern empty space that can be put as closely as possible 
@@ -38,7 +38,7 @@ Therefore, the first part is use the number of tiles that will fall on the floor
 ```
 
  
-The second part is set the goal to ensure that in a single take action, the color of the selected tile and the pattern placement should ideally lead to maximizing adjacent tiles on the wall to score more points at the end of the round.
+2.The second part is set the goal to ensure that in a single take action, the color of the selected tile and the pattern placement should ideally lead to maximizing adjacent tiles on the wall to score more points at the end of the round.
 As shown in the figure below, where agent1 is the WA* agent, at the start of round 4 it can choose to place one black tile on the first row (creating two adjacencies score), or it can choose to place two blue tiles on the second row (also creating two adjacencies score), or it can place two yellow tiles on the second row (creating three adjacencies score). These three actions all result in a g-value of 0, but the third action has a lower h-value, thus receiving a higher priority and therefore being chosen by the agent for execution.
 ![](https://github.com/COMP90054-2023S1/assignment3-azul--team-_70/blob/Jingyuan_Liu_1402044/wiki-template/images/hvalue.png)
 ![](https://github.com/COMP90054-2023S1/assignment3-azul--team-_70/blob/Jingyuan_Liu_1402044/wiki-template/images/hvalue1.png)
@@ -104,10 +104,10 @@ On the other hand, there's the implementation of this idea, especially when it c
 
 ### Trade-offs
 The main escalation process in progressively refining this WA* is as follows：  
-A* (only consider the number of tiles taken, not sure what target should be set for the h value)  
-A* (set h-value to adjacency_score)  
-WA* (adjusts the weighting values for g and h)  
-WA* (set the previous g and h as a whole to the new g, i.e. consider own behaviour, set the new h to consider opponent's behaviour and set the weights accordingly)  
+* A* (only consider the number of tiles taken, not sure what target should be set for the h value)  
+* A* (set h-value to adjacency_score)  
+* WA* (adjusts the weighting values for g and h)  
+* WA* (set the previous g and h as a whole to the new g, i.e. consider own behaviour, set the new h to consider opponent's behaviour and set the weights accordingly)  
   
 In the process of designing the second version of A*, I thought about how h should be designed and also tested setting the colours to h value (to get bonuses for completing five colours), but this was not a good goal. After a lot of modifications, with a deeper understanding of the game, I came up with the current adjacency score and confirmed through testing that this h-value indeed helps improve the agent's performance. As shown in the figure below(After first round and after second round), agent0 is the current WA* (Weighted A*), while agent1 is the A* with only g-value. It can be seen that this h-value does indeed affect its action selection, resulting in WA* obtaining more points at the end of each sub-round, and it is also easier to quickly reach the game's end condition (completing the placement of any row on the wall).
 ![](https://github.com/COMP90054-2023S1/assignment3-azul--team-_70/blob/Jingyuan_Liu_1402044/wiki-template/images/compareh.png)
