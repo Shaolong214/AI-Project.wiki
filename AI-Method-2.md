@@ -77,8 +77,19 @@ It is worth noting that in the debugging I found that the number of tiles taken 
 
 **H-value** 
 
-This h value is calculated based on the opponent number of tils taken and the adjacency score of the right wall.  
-
+This h value is calculated based on the opponent number of tils taken and the adjacency score of the right wall. Since this selection of h value is similar to the features used in the calculation of g value, basically only the user_id is replaced
+```python 
+            opponent_id = 1 - self.id
+```
+On the other hand, since the agent should still consider its own behaviour first, the following weight assignments for g and h are assigned
+```python 
+calculate_g
+            return 2*(excess_tiles + (4 - adjacency_score))
+```
+```python 
+calculate_h
+            return excess_tiles + (4 - adjacency_score)
+```
 So the whole process is to first calculate the f-value of the action (g+h = f) for one of the accepted rootstates, then put it in the priority list, then find its successor based on this rootstate and record its f-value in turn and put it in the list. Return the action when it finds f=0 (i.e. the target), or return it when the time is up or the list is empty an action with the smallest f.
 
 [Back to top](#table-of-contents)
