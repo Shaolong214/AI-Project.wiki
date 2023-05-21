@@ -89,29 +89,10 @@ It can be see that DFS has been greatly improved over the random agent, but sinc
 
 [Back to top](#table-of-contents)
 
-#### Zoom in  
-
-*Similarities*
-
-Both Q learning and A* agent consider to full fill the left over spaces on pattern line, so that they can be move to wall and earn marks. However, A* also consider to prior to fill in the pattern line with smaller index as mentioned before.
-
-*Worth Notice*
-
-Although both Q learning avoid to put tiles directly on the floor in most of the case. In round 2, there is a terrible situation which Q Learning has to face. In such case, all the pattern lines are filled with tiles. And all the factories has run out of the tiles. Thus, Q learning agent has to pick up tiles from the centre. And very unluckily, the agent picked up 8 white tiles. And given all the tiles currently on pattern lines are not white, the agent can only put them on the floor. And therefore exist a *8 W placed in floor line* action. 
-
-
-[Back to top](#table-of-contents)
-
 #### Analysis
-
-| Pros | Cons |
-|-----------------|:-------------|
-| ... | ... |
-| ... | ... |
-
+The QLearning agent is a significant improvement over the previous random and DFS in that it considers not only the number of tiles taken, as A* does, but also how to get as many bonuses (horizontal or vertical) on the right wall as possible, but it fails to beat this A* because we have still not fully succeeded in training its weight, resulting in a somewhat confusing behaviour.
+On the other hand, this may be related to the fit of QLearning itself to this game, i.e. it is difficult for this off-policy algorithm to explore the environment and collect strategies to complete the optimization in this huge game space.
 [Back to top](#table-of-contents)
-
-
 
 ----
 ## Weighted A* VS A*
@@ -129,17 +110,13 @@ Although both Q learning avoid to put tiles directly on the floor in most of the
 | 55 | 29|
 [Back to top](#table-of-contents)
 
-#### Zoom in  
-
-[Back to top](#table-of-contents)
 
 #### Analysis
+Finally, in the comparison of Weighted A* (the fourth version of A* in Approach Two) and A*, it is clear that WA* takes into account the adjacency score. As such, its changes on the wall distinctly expand from already laid tiles, thus achieving significantly higher adjacency scores in each round, and it scores more points than A* in the final total.
 
-| Pros | Cons |
-|-----------------|:-------------|
-| ... | ... |
-| ... | ... |
+On the other hand, the consideration of an opponent's actions in WA* is only apparent towards the end of each phase, i.e., when one can no longer place appropriate tiles, it will prioritize choosing the tiles that the opponent wants and placing them in the floor. However, the probability of this situation occurring is relatively small, so this improvement is not very noticeable.
 
+Overall, this WA* is still already the best agent we have at the moment.
 [Back to top](#table-of-contents)
 
 
