@@ -76,7 +76,7 @@ It can be see that DFS has been greatly improved over the random agent, but sinc
 
 ### Demo
 
-
+![](https://github.com/COMP90054-2023S1/assignment3-azul--team-_70/blob/master/wiki-template/images/AstarQlearning.gif)
 
 
 [Back to top](#table-of-contents)
@@ -90,9 +90,6 @@ It can be see that DFS has been greatly improved over the random agent, but sinc
 [Back to top](#table-of-contents)
 
 #### Zoom in  
-
-![](https://github.com/COMP90054-2023S1/assignment3-azul--team-_70/blob/3134bb879d1f89459bbe31e67657248bb4cf1a12/agents/t_070/images_wiki/A_Q_1.png)
-
 
 *Similarities*
 
