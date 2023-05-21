@@ -1,27 +1,19 @@
 # Evolution of the approach
 
 # Table of Contents
-- [Overall situation on leader board](#Overall-situation-on-leader-board)
-- [Weighted A* VS Random agent](#Weighted-A-VS-Random-agent)
+- [A* VS Random agent](#A-VS-Random-agent)
   * [Demo](#demo)
   * [Zoom in](#zoom-in)
   * [Analysis](#Analysis)
-- [Weighted A* VS Depth First Search (with goal)](#Weighted-A-VS-Depth-First-Search-with-goal)
-  * [Zoom in](#zoom-in)
-  * [Analysis](#Analysis)
-- [Weighted A* VS Q Learning](#Weighted-A-VS-Q-Learning)
+- [A* VS Depth First Search (with goal)](#A-VS-Depth-First-Search-with-goal)
   * [Demo](#demo)
   * [Zoom in](#zoom-in)
   * [Analysis](#Analysis)
-- [Q Learning VS Random Agent](#Q-Learning-VS-Random-Agent)
+- [A* VS Q Learning](#A-VS-Q-Learning)
   * [Demo](#demo)
   * [Zoom in](#zoom-in)
   * [Analysis](#Analysis)
-- [Q Learning VS Depth First Search (with goal)](#Q-Learning-VS-Depth-First-Search-with-goal)
-  * [Demo](#demo)
-  * [Zoom in](#zoom-in)
-  * [Analysis](#Analysis)
-- [Depth First Search (with goal) VS Random Agent](#Q-Learning-VS-Random-Agent)
+- [Weighted A* VS A*](#Weighted-A-VS-A-start)
   * [Demo](#demo)
   * [Zoom in](#zoom-in)
   * [Analysis](#Analysis)
@@ -161,7 +153,7 @@ Although both Q learning avoid to put tiles directly on the floor in most of the
 
 
 ----
-## Q Learning VS Random Agent
+## Weighted A* VS A*
 ----
 
 ### Demo
@@ -190,52 +182,3 @@ Although both Q learning avoid to put tiles directly on the floor in most of the
 
 
 
-----
-## Q Learning VS DFS
-----
-### Demo
-
-[Back to top](#table-of-contents)
-
-#### Competition results: 
-
-[Back to top](#table-of-contents)
-
-#### Zoom in  
-
-[Back to top](#table-of-contents)
-
-#### Analysis
-
-| Pros | Cons |
-|-----------------|:-------------|
-| ... | ... |
-| ... | ... |
-
-[Back to top](#table-of-contents)
-
-
-----
-## DFS VS Random Agent 
-----
-
-### Demo
-
-[Back to top](#table-of-contents)
-
-#### Competition results: 
-
-[Back to top](#table-of-contents)
-
-#### Zoom in  
-
-[Back to top](#table-of-contents)
-
-#### Analysis
-
-| Pros | Cons |
-|-----------------|:-------------|
-| ... | ... |
-| ... | ... |
-
-[Back to top](#table-of-contents)
