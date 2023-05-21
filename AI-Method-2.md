@@ -123,6 +123,6 @@ And finally the enhancement effect regarding the behavioural design of the oppon
 ### Future improvements  
 This WA* with the current h-value setting does indeed outperform BFS and DFS in terms of performance, but it still falls short in some situations. For example, when the round is about to end with only centre-1 have tiles, it's basically very difficult to place the tiles perfectly on the pattern. Therefore, the strategy at this stage should be to consider the remaining types and quantities of tiles in the centre, and calculate the possible remaining pick-up times, so as to make the opponent pick up more remaining tiles for deduction points, or to avoid getting deducted points ourselves.
 
-On the other hand, due to the inherent limitations of algorithms like A*, it is difficult to calculate the impact on the centre after picking up tiles from the factory. This may prevent it from finding the optimal long-term solution in certain situations, so it can only focus on the present.
+On the other hand, due to the inherent limitations of algorithms like A*, it is difficult to calculate the impact on the centre after picking up tiles from the factory. This may prevent it from finding the optimal long-term solution in certain situations, so it can only focus on the present，So using an algorithm such as MCT would improve on this aspect.
 
 [Back to top](#table-of-contents)
