@@ -55,6 +55,12 @@ Firstly, comparing A* agent with a random agent.
 ## A* VS Depth First Search (with goal)
 ----
 
+### Demo
+
+![](https://github.com/COMP90054-2023S1/assignment3-azul--team-_70/blob/a001836d6e7fd27042d7f30ea271b332f8b8995d/agents/t_070/images_wiki/A_B.gif)
+
+[Back to top](#table-of-contents)
+
 #### Competition results: 
 
 | Agent 0: A*| Agent 1: DFS|
