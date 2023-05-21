@@ -1,4 +1,4 @@
-# AI Method 3 - Q Learning
+# AI Method 3 - Q-function approximation
 
 # Table of Contents
 - [Q-function approximation](#Q-function-approximation )
