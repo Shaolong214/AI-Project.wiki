@@ -3,19 +3,15 @@
 # Table of Contents
 - [A* VS Random agent](#A-VS-Random-agent)
   * [Demo](#demo)
-  * [Zoom in](#zoom-in)
   * [Analysis](#Analysis)
 - [A* VS Depth First Search (with goal)](#A-VS-Depth-First-Search)
   * [Demo](#demo)
-  * [Zoom in](#zoom-in)
   * [Analysis](#Analysis)
 - [A* VS Q Learning](#A-VS-Q-Learning)
   * [Demo](#demo)
-  * [Zoom in](#zoom-in)
   * [Analysis](#Analysis)
 - [Weighted A* VS A*](#Weighted-A-VS-A-start)
   * [Demo](#demo)
-  * [Zoom in](#zoom-in)
   * [Analysis](#Analysis)
 
 
@@ -92,6 +88,7 @@ It can be see that DFS has been greatly improved over the random agent, but sinc
 #### Analysis
 The QLearning agent is a significant improvement over the previous random and DFS in that it considers not only the number of tiles taken, as A* does, but also how to get as many bonuses (horizontal or vertical) on the right wall as possible, but it fails to beat this A* because we have still not fully succeeded in training its weight, resulting in a somewhat confusing behaviour.
 On the other hand, this may be related to the fit of QLearning itself to this game, i.e. it is difficult for this off-policy algorithm to explore the environment and collect strategies to complete the optimization in this huge game space.
+
 [Back to top](#table-of-contents)
 
 ----
@@ -116,7 +113,7 @@ Finally, in the comparison of Weighted A* (the fourth version of A* in Approach 
 
 On the other hand, the consideration of an opponent's actions in WA* is only apparent towards the end of each phase, i.e., when one can no longer place appropriate tiles, it will prioritize choosing the tiles that the opponent wants and placing them in the floor. However, the probability of this situation occurring is relatively small, so this improvement is not very noticeable.
 
-Overall, this WA* is still already the best agent we have at the moment.
+But overall, this WA* is still our best agent so far, but due to the limitations of A*'s own algorithm, it still cannot take into account multiple steps, so this agent is ranked around 60 in the Tournaments.
 [Back to top](#table-of-contents)
 
 
