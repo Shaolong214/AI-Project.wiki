@@ -70,8 +70,15 @@ As shown in the figure below, where agent1 is the WA* agent, at the start of rou
                 adjacency_score += 1
             adjacency_score = 4 - adjacency_score
 ```
+It is worth noting that in the debugging I found that the number of tiles taken was still more important than the adjacency score, so I assigned a more important weight to it
+```python 
+            return excess_tiles = (abs(5*excess_tiles)+(4 - adjacency_score))
+```
+
 **H-value** 
-  
+
+This h value is calculated based on the opponent number of tils taken and the adjacency score of the right wall.  
+
 So the whole process is to first calculate the f-value of the action (g+h = f) for one of the accepted rootstates, then put it in the priority list, then find its successor based on this rootstate and record its f-value in turn and put it in the list. Return the action when it finds f=0 (i.e. the target), or return it when the time is up or the list is empty an action with the smallest f.
 
 [Back to top](#table-of-contents)
