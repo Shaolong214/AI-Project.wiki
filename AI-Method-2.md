@@ -96,19 +96,25 @@ So the whole process is to first calculate the f-value of the action (g+h = f) f
 
 ### Solved Challenges
 
-Some difficulties encountered in the design and implementation process firstly involved the design of the h-value. In algorithms like A*, it's difficult to simulate the actions after one step, so more distant goals cannot take effect. After further studying the rules and content of the Azul game, I designed the current goal. This goal conforms to the thought process of WA* (Weighted A*) and can also have a certain impact on the outcome.
+Some of the difficulties encountered in the design and implementation process concerned firstly the design of the adjacency_score in the g-value. In algorithms like A*, it's difficult to simulate the actions after one step, so more distant goals cannot take effect. After further studying the rules and content of the Azul game, I designed the current goal. This goal conforms to the thought process of WA* and can also have a certain impact on the outcome.
 
 On the other hand, there's the implementation of this idea, especially when it comes to calling functions within the Azul game to obtain the necessary information. This requires extensive reading of files like azul_model.
 
 [Back to top](#table-of-contents)
 
 
-### Trade-offs  
-In the initial implementation process of this agent, only the g-value was designed. However, with a deeper understanding of the game, I designed the current h-value and confirmed through testing that this h-value indeed helps improve the agent's performance.
-As shown in the figure below(After first round and after second round), agent0 is the current WA* (Weighted A*), while agent1 is the A* with only g-value. It can be seen that this h-value does indeed affect its action selection, resulting in WA* obtaining more points at the end of each sub-round, and it is also easier to quickly reach the game's end condition (completing the placement of any row on the wall).
+### Trade-offs
+The main escalation process in progressively refining this WA* is as follows：  
+A* (only consider the number of tiles taken, not sure what target should be set for the h value)  
+A* (set h-value to adjacency_score)  
+WA* (adjusts the weighting values for g and h)  
+WA* (set the previous g and h as a whole to the new g, i.e. consider your own behaviour, set the new h to consider your opponent's behaviour and set the weights accordingly)  
+  
+In the process of designing the second version of A*, I thought about how h should be designed and also tested setting the colours to h value (to get bonuses for completing five colours), but this was not a good goal. After a lot of modifications, with a deeper understanding of the game, I came up with the current adjacency score and confirmed through testing that this h-value indeed helps improve the agent's performance. As shown in the figure below(After first round and after second round), agent0 is the current WA* (Weighted A*), while agent1 is the A* with only g-value. It can be seen that this h-value does indeed affect its action selection, resulting in WA* obtaining more points at the end of each sub-round, and it is also easier to quickly reach the game's end condition (completing the placement of any row on the wall).
 ![](https://github.com/COMP90054-2023S1/assignment3-azul--team-_70/blob/Jingyuan_Liu_1402044/wiki-template/images/compareh.png)
 ![](https://github.com/COMP90054-2023S1/assignment3-azul--team-_70/blob/Jingyuan_Liu_1402044/wiki-template/images/compareh1.png)
-However, considering that the g-value is more important in the actual game process, I allocated 1.5 times the weight to it to improve the agent's performance, and this has been validated in actual testing with a score of 13:7, superior to the normal A* without weight.
+
+And finally the enhancement effect regarding the behavioural design of the opponent is actually minimal, because it is impossible to simulate and think about the second or third step in an algorithm like Astar, so it can only achieve the goal of interfering with the opponent in very few cases.
 
 
 
