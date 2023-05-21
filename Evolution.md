@@ -5,7 +5,7 @@
   * [Demo](#demo)
   * [Zoom in](#zoom-in)
   * [Analysis](#Analysis)
-- [A* VS Depth First Search (with goal)](#A-VS-Depth-First-Search-with-goal)
+- [A* VS Depth First Search (with goal)](#A-VS-Depth-First-Search)
   * [Demo](#demo)
   * [Zoom in](#zoom-in)
   * [Analysis](#Analysis)
@@ -21,6 +21,7 @@
 
 ## A* VS Random agent
 ----
+Considering that A* was the first agent we completed that worked well, we use this agent as the baseline, and the logic for this A* is that the number of tiles taken at a action should ideally satisfy the condition that their number plus the number of tiles already on the pattern line equals the actual number of tiles required to be placed on that pattern line. That is, the first version of A* inapproach two.
 
 Firstly, comparing A* agent with a random agent.
 
@@ -38,16 +39,9 @@ Firstly, comparing A* agent with a random agent.
 
 [Back to top](#table-of-contents)
 
-#### Zoom in  
-
-[Back to top](#table-of-contents)
-
 #### Analysis
 
-| Pros | Cons |
-|-----------------|:-------------|
-| ... | ... |
-| ... | ... |
+The result of this contest is obvious, as the actions of the random agent are completely random, so even though the values in this A* are set more simply, it can still easily outperform the random actions.
 
 [Back to top](#table-of-contents)
 
@@ -65,21 +59,12 @@ Firstly, comparing A* agent with a random agent.
 
 | Agent 0: A*| Agent 1: DFS|
 |-----------------|:-------------|
-| 80 | 0|
-
-[Back to top](#table-of-contents)
-
-#### Zoom in  
-
+| 61 | 2|
 
 [Back to top](#table-of-contents)
 
 #### Analysis
-
-| Pros | Cons |
-|-----------------|:-------------|
-| ... | ... |
-| ... | ... |
+It can be see that DFS has been greatly improved over the random agent, but since the agent can only select an action if its goal is met, else it can only return a random action when it doesn't find a action match for its goal,and when a random action is chosen, this inevitably leads to the tile falling onto the floor, resulting in a large deduction of points, a situation that is particularly noticeable at the end of each round. Which makes it less effective than A*, which uses priority to select actions, even though the two agents are set to a similar goal.
 
 [Back to top](#table-of-contents)
 
@@ -91,7 +76,7 @@ Firstly, comparing A* agent with a random agent.
 
 ### Demo
 
-![](https://github.com/COMP90054-2023S1/assignment3-azul--team-_70/blob/3134bb879d1f89459bbe31e67657248bb4cf1a12/agents/t_070/images_wiki/A_Q.gif)
+
 
 
 [Back to top](#table-of-contents)
@@ -100,7 +85,7 @@ Firstly, comparing A* agent with a random agent.
 
 | Agent 0: A*| Agent 1: Q Learning|
 |-----------------|:-------------|
-| 40 | 0|
+| 44 | 24|
 
 [Back to top](#table-of-contents)
 
