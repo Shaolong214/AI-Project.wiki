@@ -72,7 +72,7 @@ As shown in the figure below, where agent1 is the WA* agent, at the start of rou
 ```
 It is worth noting that in the debugging I found that the number of tiles taken was still more important than the adjacency score, so I assigned a more important weight to it
 ```python 
-            return excess_tiles = (abs(5*excess_tiles)+(4 - adjacency_score))
+            return g_value = (abs(5*excess_tiles)+(4 - adjacency_score))
 ```
 
 **H-value** 
