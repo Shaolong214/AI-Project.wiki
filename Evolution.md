@@ -114,6 +114,7 @@ Finally, in the comparison of Weighted A* (the fourth version of A* in Approach 
 On the other hand, the consideration of an opponent's actions in WA* is only apparent towards the end of each phase, i.e., when one can no longer place appropriate tiles, it will prioritize choosing the tiles that the opponent wants and placing them in the floor. However, the probability of this situation occurring is relatively small, so this improvement is not very noticeable.
 
 But overall, this WA* is still our best agent so far, but due to the limitations of A*'s own algorithm, it still cannot take into account multiple steps, so this agent is ranked around 60 in the Tournaments.
+
 [Back to top](#table-of-contents)
 
 
