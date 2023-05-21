@@ -107,7 +107,7 @@ The main escalation process in progressively refining this WA* is as follows：
 A* (only consider the number of tiles taken, not sure what target should be set for the h value)  
 A* (set h-value to adjacency_score)  
 WA* (adjusts the weighting values for g and h)  
-WA* (set the previous g and h as a whole to the new g, i.e. consider your own behaviour, set the new h to consider your opponent's behaviour and set the weights accordingly)  
+WA* (set the previous g and h as a whole to the new g, i.e. consider own behaviour, set the new h to consider opponent's behaviour and set the weights accordingly)  
   
 In the process of designing the second version of A*, I thought about how h should be designed and also tested setting the colours to h value (to get bonuses for completing five colours), but this was not a good goal. After a lot of modifications, with a deeper understanding of the game, I came up with the current adjacency score and confirmed through testing that this h-value indeed helps improve the agent's performance. As shown in the figure below(After first round and after second round), agent0 is the current WA* (Weighted A*), while agent1 is the A* with only g-value. It can be seen that this h-value does indeed affect its action selection, resulting in WA* obtaining more points at the end of each sub-round, and it is also easier to quickly reach the game's end condition (completing the placement of any row on the wall).
 ![](https://github.com/COMP90054-2023S1/assignment3-azul--team-_70/blob/Jingyuan_Liu_1402044/wiki-template/images/compareh.png)
