@@ -19,7 +19,7 @@
   * [Analysis](#Analysis)
 
 
-## Weighted A* VS Random agent
+## A* VS Random agent
 ----
 
 Firstly, comparing weighted A* agent with a random agent.
@@ -52,7 +52,7 @@ Firstly, comparing weighted A* agent with a random agent.
 [Back to top](#table-of-contents)
 
 ----
-## Weighted A* VS Depth First Search (with goal)
+## A* VS Depth First Search (with goal)
 ----
 
 #### Competition results: 
@@ -97,7 +97,7 @@ In the final round, the advantage of considering the priority of pattern line is
 
 
 ----
-## Weighted A* VS Q Learning
+## A* VS Q Learning
 ----
 
 ### Demo
@@ -148,7 +148,7 @@ Although both Q learning avoid to put tiles directly on the floor in most of the
 
 ### Demo
 
-![](https://github.com/COMP90054-2023S1/assignment3-azul--team-_70/blob/a001836d6e7fd27042d7f30ea271b332f8b8995d/agents/t_070/images_wiki/QLearning.gif)
+![](https://github.com/COMP90054-2023S1/assignment3-azul--team-_70/blob/Jingyuan_Liu_1402044/wiki-template/images/A%26WA_Demo.gif)
 
 [Back to top](#table-of-contents)
 
