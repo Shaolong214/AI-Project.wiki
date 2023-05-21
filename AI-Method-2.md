@@ -20,10 +20,10 @@ This WA* agent was developed and implemented as an upgrade to BFS and DFS, and i
 The WA* evaluates the priority of each action primarily on the basis of the g and h values shown below：
 
 **G-value**  
-The g-value is typically the actual cost from the start state to the current state. However, in the Azul game, taking tiles does not actually result in a tangible directly cost. Therefore, I use the number of tiles that will fall on the floor during a single take action, or the number of missing tiles that could not fill up the pattern line, as the cost. That is, the number of tiles taken at a time should ideally satisfy the condition that their number plus the number of tiles already on the pattern line equals the actual number of tiles required to be placed on that pattern line. When this g-value is zero, it means that the number of tiles taken perfectly fills a row of the pattern, and the smaller the value, the closer it is to this goal.
+This g value is calculated based on the number of tiles taken and the adjacency score of the right wall.   
+Therefore, the first part is use the number of tiles that will fall on the floor during a single take action, or the number of missing tiles that could not fill up the pattern line, as the cost. That is, the number of tiles taken at a time should ideally satisfy the condition that their number plus the number of tiles already on the pattern line equals the actual number of tiles required to be placed on that pattern line. When this g-value is zero, it means that the number of tiles taken perfectly fills a row of the pattern, and the smaller the value, the closer it is to this goal.
 
 ```python
-def calculate_g(self, action, state):
         # Make the number of tiles taken match the pattern empty space that can be put as closely as possible 
         # Use this to calculate g, the actual consumption value
         if action[0] == utils.Action.TAKE_FROM_CENTRE or action[0] == utils.Action.TAKE_FROM_FACTORY:
@@ -36,20 +36,16 @@ def calculate_g(self, action, state):
             existing_tiles = agent_state.lines_number[pattern_line_dest]
             excess_tiles = number_of_tiles + existing_tiles - (pattern_line_dest + 1)
             #print(excess_tiles)
-            return abs(1.5*excess_tiles)
-        return inf
 ```
 
-**H-value**  
-The h-value is typically the estimat ecost from the current state to the goal state. I set the goal to ensure that in a single take action, the color of the selected tile and the pattern placement should ideally lead to maximizing adjacent tiles on the wall to score more points at the end of the round.
+ 
+The second part is set the goal to ensure that in a single take action, the color of the selected tile and the pattern placement should ideally lead to maximizing adjacent tiles on the wall to score more points at the end of the round.
 As shown in the figure below, where agent1 is the WA* agent, at the start of round 4 it can choose to place one black tile on the first row (creating two adjacencies score), or it can choose to place two blue tiles on the second row (also creating two adjacencies score), or it can place two yellow tiles on the second row (creating three adjacencies score). These three actions all result in a g-value of 0, but the third action has a lower h-value, thus receiving a higher priority and therefore being chosen by the agent for execution.
 ![](https://github.com/COMP90054-2023S1/assignment3-azul--team-_70/blob/Jingyuan_Liu_1402044/wiki-template/images/hvalue.png)
 ![](https://github.com/COMP90054-2023S1/assignment3-azul--team-_70/blob/Jingyuan_Liu_1402044/wiki-template/images/hvalue1.png)
 
-```python
-    def calculate_h(self, action,state):   
-        # This h-heuristic is whether the selected and placed tiles will receive a higher adjacency score in right wall   
-        if action[0] == utils.Action.TAKE_FROM_CENTRE or action[0] == utils.Action.TAKE_FROM_FACTORY:
+```python  
+        # This value is whether the selected and placed tiles will receive a higher adjacency score in right wall   
             tile_grab = action[2]
             pattern_line_dest = tile_grab.pattern_line_dest
             # Get the current grid state
@@ -72,9 +68,9 @@ As shown in the figure below, where agent1 is the WA* agent, at the start of rou
             # Check if there's a adjacent tile below
             if pattern_line_dest < agent_state.GRID_SIZE - 1 and grid_state[pattern_line_dest + 1][grid_col] == 1:
                 adjacency_score += 1
-            return 4 - adjacency_score
-        return inf
+            adjacency_score = 4 - adjacency_score
 ```
+**H-value** 
   
 So the whole process is to first calculate the f-value of the action (g+h = f) for one of the accepted rootstates, then put it in the priority list, then find its successor based on this rootstate and record its f-value in turn and put it in the list. Return the action when it finds f=0 (i.e. the target), or return it when the time is up or the list is empty an action with the smallest f.
 
