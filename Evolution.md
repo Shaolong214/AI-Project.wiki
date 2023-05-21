@@ -19,16 +19,6 @@
   * [Analysis](#Analysis)
 
 
-## Overall situation on leader board
-
-#### Best approach competition results: Position - xx/xx | Percentile - xx% 
-
---leave a space for image--
-
-[Back to top](#table-of-contents)
-
-
-
 ## Weighted A* VS Random agent
 ----
 
