@@ -4,15 +4,14 @@ The overall goal of this project is to create an agent to win the Azul game as m
 
 ## 1. Problem Analysis
 
-### 1.1 Goals 
-To win the game, a player need to get a higher score when the game is over. Game over indicates that the players run out of the tiles or one player full filled one row (or one column) on the wall. To realise that, the following goals are worth considering during each round.   
+### 1.1 Initial Goals 
+To win the game, a player need to get a higher score when the game is over. Game over indicates that the players run out of the tiles or one player full filled one row (or one column) on the wall. To realise that, the following goals are worth considering during each round. Notice that these goals are just the initial ideas. The real implementations of the up-to-date goals are listed in each approach section. 
 
 | Game Goals| Explanation |
 |-----------------|:-------------|
 | No tile(s) put on the floor | Because tiles on the floor will delete mark(s)|
 | The number of picked up tiles = the number of pattern line space in a row  | Because tiles can move to the wall directly when a pattern line is full filled |
 | The new picked up tiles = the left over spaces in a pattern line | Because tiles can move to the wall when a pattern line is full filled |
-| Not the 1st person pick up tils from centre | Because it would delete 1 mark|
 | Put more tiles on the middle row | Because it would be earlier to link other tiles on the wall |
 
 ### 1.2 Code structures
