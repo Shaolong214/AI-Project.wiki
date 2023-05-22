@@ -13,7 +13,7 @@
 
 # Youtube presentation
 
-[![IMAGE ALT TEXT HERE](ourImageNotYet.jpg)](ourVideoLinkNotYet)
+https://youtu.be/nwSO1qIu3eU
 
 
 ## Team Members
